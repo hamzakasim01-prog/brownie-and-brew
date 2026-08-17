@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu — Brownie & Brew Co.</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .menu-hero {
+      padding: 80px 0 48px;
+      text-align: center;
+      background:
+        radial-gradient(800px 400px at 50% -10%, var(--pink-soft) 0%, transparent 60%),
+        var(--cream-soft);
+    }
+    .menu-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(56px, 8vw, 110px);
+      line-height: 0.95;
+      margin: 12px 0 4px;
+      color: var(--cocoa);
+      letter-spacing: -0.02em;
+    }
+    .menu-hero h1 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      display: block;
+      font-size: 0.9em;
+      margin-bottom: -0.1em;
+    }
+    .menu-hero p {
+      max-width: 580px;
+      margin: 16px auto 0;
+      font-size: 17px;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+    }
+    .menu-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 999px;
+      margin-top: 28px;
+      border: 1px solid var(--pink-soft);
+    }
+    .menu-tab {
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--cocoa);
+      font-family: inherit;
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .menu-tab.active { background: var(--pink); color: #fff; }
+    .menu-tab:hover:not(.active) { background: var(--pink-blush); }
+
+    .menu-section { padding: 64px 0 96px; }
+    .menu-section.brownies { background: var(--cream); }
+    body[data-stripes="on"] .menu-section.brownies {
+      background-image: repeating-linear-gradient(
+        180deg,
+        var(--cream) 0 80px,
+        color-mix(in oklab, var(--pink-whisper) 60%, var(--cream)) 80px 120px
+      );
+    }
+
+    .menu-section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed color-mix(in oklab, var(--cocoa) 30%, transparent);
+    }
+    .menu-section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1;
+      margin: 0;
+      color: var(--cocoa);
+    }
+    .menu-section-head h2 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      font-size: 1.15em;
+      display: block;
+      margin-bottom: -0.1em;
+    }
+    .menu-section-head .blurb {
+      max-width: 380px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+    }
+
+    /* Brownie cards: visual */
+    .brownie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 880px) { .brownie-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .brownie-grid { grid-template-columns: 1fr; } }
+
+    .brownie {
+      position: relative;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+      border: 1px solid color-mix(in oklab, var(--pink) 18%, transparent);
+    }
+    .brownie:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -25px color-mix(in oklab, var(--cocoa) 50%, transparent); }
+    .brownie .ph {
+      aspect-ratio: 4/3;
+      border-radius: 0;
+    }
+    .brownie .body { padding: 22px 22px 26px; }
+    .brownie .num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--cocoa);
+      color: var(--cream-soft);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 1;
+    }
+    .brownie .ribbon {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--pink);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      z-index: 1;
+    }
+    .brownie h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 24px;
+      margin: 0 0 6px;
+      color: var(--cocoa);
+      letter-spacing: -0.01em;
+    }
+    .brownie .sub {
+      font-family: var(--font-hand);
+      color: var(--coral);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .brownie p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+    }
+    .brownie .tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .brownie .tag {
+      background: var(--pink-whisper);
+      color: var(--coral);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Drinks: ticket-style list */
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 64px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    @media (max-width: 720px) { .drinks-grid { grid-template-columns: 1fr; gap: 0; } }
+
+    .drink-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px dashed color-mix(in oklab, var(--cocoa) 24%, transparent);
+    }
+    .drink-row:hover .drink-icon { background: var(--pink); color: #fff; transform: rotate(-6deg); }
+    .drink-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--pink-whisper);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cocoa);
+      font-family: var(--font-script);
+      font-size: 28px;
+      line-height: 1;
+      transition: transform 200ms ease, background 200ms ease, color 200ms ease;
+      flex-shrink: 0;
+    }
+    .drink-name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--cocoa);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .drink-name .desc {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 13px;
+      font-style: normal;
+      color: color-mix(in oklab, var(--cocoa) 70%, var(--ink));
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .drink-meta {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral);
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Notes / care card */
+    .notes-card {
+      max-width: 760px;
+      margin: 56px auto 0;
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 36px;
+      border: 1.5px solid var(--pink-soft);
+      text-align: center;
+    }
+    .notes-card .label {
+      font-family: var(--font-script);
+      color: var(--pink);
+      font-size: 36px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .notes-card p {
+      margin: 0;
+      font-size: 14px;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+    }
+
+    .menu-marquee-wrap { margin: 24px 0 0; }
+  </style>
+</head>
+<body data-page="menu" data-hero-layout="scallop" data-stripes="on">
+  <div data-mount="nav"></div>
+
+  <section class="menu-hero">
+    <div class="container">
+      <span class="eyebrow">the goods</span>
+      <h1>
+        <span class="scripty">our little</span>
+        Menu.
+      </h1>
+      <p>Five brownies that'll ruin every other brownie for you. Eight drinks to keep things buzzing. We rotate seasonal specials too</p>
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" data-target="brownies">Brownies</button>
+        <button class="menu-tab" data-target="drinks">Drinks</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-marquee-wrap" data-mount="marquee"></div>
+
+  <!-- BROWNIES -->
+  <section class="menu-section brownies" id="brownies">
+    <div class="container">
+      <div class="menu-section-head">
+        <h2><span class="scripty">the</span> Brownies</h2>
+        <p class="blurb">Made the night before, in batches small enough to fit on one tray. Every flavour is fudgy at the centre with a paper-thin crackly top.</p>
+      </div>
+
+      <div class="brownie-grid">
+        <article class="brownie">
+          <span class="num">01</span>
+          <span class="ribbon">★ bestseller</span>
+          <div class="ph cocoa"><span class="ph-inner">PRODUCT SHOT<br/>Double Chocolate<br/>top-down · 800×600</span></div>
+          <div class="body">
+            <h3>Double Chocolate</h3>
+            <div class="sub">the OG, the og.</div>
+            <p>Two kinds of chocolate folded into a deeply fudgy batter. Crackly top, gooey middle, zero regrets.</p>
+            <div class="tags"><span class="tag">classic</span><span class="tag">deep cocoa</span></div>
+          </div>
+        </article>
+
+        <article class="brownie">
+          <span class="num">02</span>
+          <span class="ribbon">↑ trending</span>
+          <div class="ph"><span class="ph-inner">PRODUCT SHOT<br/>Dubai Pistachio<br/>cross-section · 800×600</span></div>
+          <div class="body">
+            <h3>Dubai Chocolate Pistachio</h3>
+            <div class="sub">internet-famous, finally.</div>
+            <p>Crispy kataifi, pistachio cream, and milk chocolate folded into our brownie. Yes, that one. We get it now.</p>
+            <div class="tags"><span class="tag">crispy</span><span class="tag">pistachio</span><span class="tag">limited</span></div>
+          </div>
+        </article>
+
+        <article class="brownie">
+          <span class="num">03</span>
+          <div class="ph cream"><span class="ph-inner">PRODUCT SHOT<br/>Biscoff Brownie<br/>drizzled · 800×600</span></div>
+          <div class="body">
+            <h3>Biscoff</h3>
+            <div class="sub">caramelised everything.</div>
+            <p>Biscoff spread swirled in, Lotus crumbs on top, more spread drizzled because we don't believe in restraint.</p>
+            <div class="tags"><span class="tag">caramel</span><span class="tag">crunchy</span></div>
+          </div>
+        </article>
+
+        <article class="brownie">
+          <span class="num">04</span>
+          <div class="ph cocoa"><span class="ph-inner">PRODUCT SHOT<br/>Bueno Brownie<br/>angled · 800×600</span></div>
+          <div class="body">
+            <h3>Bueno</h3>
+            <div class="sub">hazelnut delulu.</div>
+            <p>Kinder Bueno chunks tucked through, hazelnut cream marbled in, white chocolate drizzle. A little chaotic, a lot delicious.</p>
+            <div class="tags"><span class="tag">hazelnut</span><span class="tag">white choc</span></div>
+          </div>
+        </article>
+
+        <article class="brownie">
+          <span class="num">05</span>
+          <span class="ribbon" style="background: #8AAE6A;">new!</span>
+          <div class="ph cream"><span class="ph-inner">PRODUCT SHOT<br/>Matcha White Choc<br/>800×600</span></div>
+          <div class="body">
+            <h3>Matcha White Chocolate</h3>
+            <div class="sub">the green one. it's good.</div>
+            <p>Ceremonial-grade matcha, white chocolate chunks, and a soft blondie base. Earthy, sweet, and a bit fancy.</p>
+            <div class="tags"><span class="tag">matcha</span><span class="tag">blondie</span></div>
+          </div>
+        </article>
+
+        <article class="brownie" style="background: var(--pink-whisper); border-style: dashed;">
+          <span class="ribbon" style="background: var(--cocoa);">soon</span>
+          <div class="ph" style="aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, var(--pink-whisper) 0 12px, var(--cream-soft) 12px 24px); display:flex; align-items:center; justify-content:center;">
+            <span style="font-family: var(--font-script); font-size: 56px; color: var(--pink); transform: rotate(-4deg)">coming soon</span>
+          </div>
+          <div class="body">
+            <h3>Mystery flavour</h3>
+            <div class="sub">we've got something cooking.</div>
+            <p>A new drop is on the way. Suggest yours — we read every DM, we promise.</p>
+            <div class="tags"><span class="tag">DM us</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINKS -->
+  <section class="menu-section" id="drinks">
+    <div class="container">
+      <div class="menu-section-head">
+        <h2><span class="scripty">the</span> Drinks</h2>
+        <p class="blurb">Specialty beans, dialled in fresh at every pop-up. Hot, iced, or cosy — we've got something for every mood.</p>
+      </div>
+
+      <div class="drinks-grid">
+        <div class="drink-row">
+          <div class="drink-icon">L</div>
+          <div class="drink-name">Latte
+            <span class="desc">Smooth espresso, silky steamed milk, gentle micro-foam.</span>
+          </div>
+          <div class="drink-meta">hot · iced</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">C</div>
+          <div class="drink-name">Cappuccino
+            <span class="desc">Equal parts espresso, steamed milk, and a generous foam crown.</span>
+          </div>
+          <div class="drink-meta">hot</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">M</div>
+          <div class="drink-name">Mocha
+            <span class="desc">Espresso meets velvety chocolate. A hug, basically.</span>
+          </div>
+          <div class="drink-meta">♡ staff pick</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">H</div>
+          <div class="drink-name">Hot Chocolate
+            <span class="desc">Real chocolate, melted into milk, finished with a cocoa dusting.</span>
+          </div>
+          <div class="drink-meta">cosy</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">S</div>
+          <div class="drink-name">Spanish Latte
+            <span class="desc">Espresso with sweetened condensed milk. Smooth, creamy, lightly indulgent.</span>
+          </div>
+          <div class="drink-meta">↑ trending</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">CH</div>
+          <div class="drink-name">Chai Latte
+            <span class="desc">Spiced chai, steamed milk, a whisper of cinnamon on top.</span>
+          </div>
+          <div class="drink-meta">hot · iced</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">T</div>
+          <div class="drink-name">Tea
+            <span class="desc">Loose-leaf, properly brewed. Ask us what we've got today.</span>
+          </div>
+          <div class="drink-meta">rotating</div>
+        </div>
+
+        <div class="drink-row">
+          <div class="drink-icon">IL</div>
+          <div class="drink-name">Iced Latte
+            <span class="desc">Double-shot espresso poured over ice with cold milk. Crisp.</span>
+          </div>
+          <div class="drink-meta">iced only</div>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <div class="label">a few sweet notes</div>
+        <p>
+          Plant milks (oat, almond, soy) on request — no extra charge, ever. Decaf available. <br/>
+          Allergens: brownies contain wheat, dairy, eggs, and may contain nuts. <br/>
+          Cash &amp; card welcome. DM us with custom orders for events.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div data-mount="footer"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // tab scroll
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

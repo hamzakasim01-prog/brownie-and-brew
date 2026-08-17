@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catering — Brownie & Brew Co.</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .page-hero { padding: 80px 0 56px; background: radial-gradient(700px 400px at 80% 10%, var(--pink-soft) 0%, transparent 60%), var(--cream-soft); text-align: center; }
+    .page-hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; margin: 12px 0 0; color: var(--cocoa); letter-spacing: -0.02em; }
+    .page-hero h1 .scripty { font-family: var(--font-script); color: var(--pink); display: block; font-size: 0.92em; }
+    .page-hero p { max-width: 580px; margin: 18px auto 0; font-size: 17px; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+    .cat-section { padding: 80px 0; }
+    .cat-occ { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+    @media (max-width: 880px) { .cat-occ { grid-template-columns: repeat(2, 1fr); } }
+    .occ-card { background: #fff; border: 1px solid color-mix(in oklab, var(--pink) 18%, transparent); border-radius: 14px; padding: 20px; text-align: center; }
+    .occ-card .occ-icon { font-family: var(--font-script); font-size: 48px; color: var(--pink); line-height: 1; margin-bottom: 6px; }
+    .occ-card h4 { font-family: var(--font-display); font-weight: 500; margin: 0 0 6px; color: var(--cocoa); font-size: 19px; }
+    .occ-card p { font-size: 13px; color: color-mix(in oklab, var(--cocoa) 70%, var(--ink)); margin: 0; line-height: 1.5; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+    @media (max-width: 880px) { .pkg-grid { grid-template-columns: 1fr; } }
+    .pkg { background: #fff; border-radius: var(--radius-lg); padding: 32px; border: 1px solid color-mix(in oklab, var(--pink) 22%, transparent); display: flex; flex-direction: column; }
+    .pkg.featured { background: var(--cocoa); color: var(--cream-soft); border-color: var(--cocoa); transform: translateY(-12px); }
+    .pkg.featured .pkg-name, .pkg.featured .pkg-price, .pkg.featured ul li { color: var(--cream-soft); }
+    .pkg.featured .pkg-tag { background: var(--pink-soft); color: var(--cocoa); }
+    .pkg-tag { display: inline-block; background: var(--pink-blush); color: var(--cocoa); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 4px 10px; border-radius: 999px; align-self: flex-start; margin-bottom: 14px; }
+    .pkg-name { font-family: var(--font-display); font-weight: 500; font-size: 28px; margin: 0 0 4px; color: var(--cocoa); line-height: 1.05; }
+    .pkg-script { font-family: var(--font-script); font-size: 36px; color: var(--pink); line-height: 1; margin-bottom: 4px; }
+    .pkg.featured .pkg-script { color: var(--pink-soft); }
+    .pkg-price { font-family: var(--font-display); font-size: 38px; font-weight: 500; color: var(--cocoa); margin: 12px 0 6px; }
+    .pkg-price .per { font-size: 13px; font-family: var(--font-body); color: color-mix(in oklab, var(--cocoa) 60%, var(--ink)); margin-left: 6px; font-weight: 400; }
+    .pkg.featured .pkg-price .per { color: color-mix(in oklab, var(--cream-soft) 70%, transparent); }
+    .pkg ul { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 10px; flex: 1; }
+    .pkg ul li { font-size: 14px; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); display: flex; gap: 10px; align-items: flex-start; }
+    .pkg ul li::before { content: '✦'; color: var(--pink); flex-shrink: 0; }
+    .pkg.featured ul li::before { color: var(--pink-soft); }
+    .process { background: var(--cream); padding: 80px 0; }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+    @media (max-width: 720px) { .process-grid { grid-template-columns: 1fr 1fr; } }
+    .step { text-align: center; }
+    .step-num { font-family: var(--font-script); font-size: 80px; color: var(--pink); line-height: 0.8; margin-bottom: 8px; }
+    .step h4 { font-family: var(--font-display); font-weight: 500; font-size: 18px; margin: 0 0 6px; color: var(--cocoa); }
+    .step p { font-size: 13px; color: color-mix(in oklab, var(--cocoa) 70%, var(--ink)); margin: 0; }
+    .quote-band { background: var(--pink-blush); padding: 80px 0; text-align: center; }
+    .quote-band blockquote { max-width: 720px; margin: 0 auto; font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 3vw, 30px); line-height: 1.4; color: var(--cocoa); }
+    .quote-band .qattr { display: block; margin-top: 18px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-style: normal; color: var(--coral); }
+    .cta-band { padding: 96px 0; text-align: center; background: var(--cocoa); color: var(--cream-soft); }
+    .cta-band h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 56px); margin: 8px 0 16px; }
+    .cta-band h2 .scripty { font-family: var(--font-script); color: var(--pink-soft); display: block; }
+  
+    .contact-hero {
+      padding: 80px 0 56px;
+      background:
+        radial-gradient(700px 400px at 80% 10%, var(--pink-soft) 0%, transparent 60%),
+        var(--cream-soft);
+      text-align: center;
+    }
+    .contact-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.95;
+      margin: 12px 0 0;
+      color: var(--cocoa);
+      letter-spacing: -0.02em;
+    }
+    .contact-hero h1 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      display: block;
+      font-size: 0.92em;
+    }
+    .contact-hero p {
+      max-width: 540px;
+      margin: 18px auto 0;
+      font-size: 17px;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+    }
+
+    .contact-section { padding: 80px 0; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .channel-card {
+      display: flex;
+      gap: 18px;
+      align-items: start;
+      padding: 24px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--pink-soft);
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .channel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -20px color-mix(in oklab, var(--cocoa) 40%, transparent);
+    }
+    .channel-card.primary {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+    .channel-card .ic {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--pink-whisper);
+      color: var(--cocoa);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .channel-card.primary .ic { background: rgba(255,255,255,0.25); color: #fff; }
+    .channel-card h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .channel-card .handle {
+      font-family: var(--font-hand);
+      font-size: 22px;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .channel-card.primary .handle { color: var(--pink-whisper); }
+    .channel-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      opacity: 0.9;
+    }
+
+    /* DM-style form */
+    .form-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 8px 8px 28px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 30px 50px -25px color-mix(in oklab, var(--cocoa) 30%, transparent);
+      overflow: hidden;
+    }
+    .form-card .form-head {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .form-card .form-head .avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+    }
+    .form-card .form-head .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .form-card .form-head .who { font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+    .form-card .form-head .status { font-size: 11px; opacity: 0.85; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .form-card .form-head .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #B6E0A7; }
+
+    .form-card .form-body { padding: 0 24px; }
+    .form-row { margin-bottom: 16px; }
+    .form-row label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      background: var(--cream-soft);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--cocoa);
+      outline: none;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: var(--pink);
+      background: #fff;
+    }
+    .form-row textarea { min-height: 110px; resize: vertical; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 480px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .form-submit {
+      width: 100%;
+      background: var(--cocoa);
+      color: var(--cream-soft);
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .form-submit:hover { background: var(--coral); transform: translateY(-1px); }
+
+    .form-success {
+      display: none;
+      padding: 28px;
+      text-align: center;
+    }
+    .form-success.shown { display: block; }
+    .form-success .big {
+      font-family: var(--font-script);
+      color: var(--pink);
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .form-success p { margin: 8px 0 0; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+
+    .faq-section {
+      background: var(--cream);
+      padding: 96px 0;
+    }
+    body[data-stripes="on"] .faq-section {
+      background-image: repeating-linear-gradient(
+        180deg, var(--cream) 0 80px,
+        color-mix(in oklab, var(--pink-whisper) 60%, var(--cream)) 80px 120px
+      );
+    }
+    .faq {
+      max-width: 720px;
+      margin: 40px auto 0;
+    }
+    .faq-item {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--pink-soft);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 18px;
+      color: var(--cocoa);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 24px;
+      color: var(--pink);
+      font-weight: 400;
+      transition: transform 200ms ease;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item .faq-body {
+      padding: 0 24px 22px;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+      font-size: 14px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body data-page="catering" data-hero-layout="scallop" data-stripes="on">
+  <div data-mount="nav"></div>
+
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">brownies for a crowd</span>
+      <h1><span class="scripty">Catering &</span> Bulk orders</h1>
+      <p>Office mornings, baby showers, opening-night parties, "we just want a lot of brownies" Wednesdays. Tell us the date and we'll handle the rest.</p>
+    </div>
+  </section>
+
+  <section class="cat-section">
+    <div class="container">
+      <div class="sec-head" style="text-align: center; max-width: 720px; margin: 0 auto 0;">
+        <span class="eyebrow">good for</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 56px); color: var(--cocoa); line-height: 1.05; margin: 6px 0 0;"><span style="font-family: var(--font-script); color: var(--pink);">All your</span> get-togethers</h2>
+      </div>
+      <div class="cat-occ">
+        <div class="occ-card"><div class="occ-icon">Office</div><h4>Office mornings</h4><p>Monday meetings that suddenly people show up to.</p></div>
+        <div class="occ-card"><div class="occ-icon">Showers</div><h4>Baby & bridal</h4><p>Pretty boxes, ribbon, optional pink-and-white only.</p></div>
+        <div class="occ-card"><div class="occ-icon">Weddings</div><h4>Wedding favours</h4><p>Individually wrapped, calligraphed tags optional.</p></div>
+        <div class="occ-card"><div class="occ-icon">Brand</div><h4>Brand events</h4><p>Custom flavours, branded sleeves, all the photo ops.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat-section" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head" style="text-align: center; max-width: 720px; margin: 0 auto 0;">
+        <span class="eyebrow">our packages</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 56px); color: var(--cocoa); line-height: 1.05; margin: 6px 0 0;"><span style="font-family: var(--font-script); color: var(--pink);">Pick a</span> party size</h2>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg">
+          <span class="pkg-tag">small</span>
+          <div class="pkg-script">The dozen</div>
+          <h3 class="pkg-name">Brownie box · 12</h3>
+          <div class="pkg-price">$58<span class="per">/ box</span></div>
+          <ul>
+            <li>12 individually-cut brownies</li>
+            <li>Mix of 2–3 flavours (you pick)</li>
+            <li>Pink ribboned bakery box</li>
+            <li>Pickup or local delivery (+$8)</li>
+            <li>2-day notice</li>
+          </ul>
+          <a class="btn btn-ghost" href="contact.html">Order this</a>
+        </div>
+        <div class="pkg featured">
+          <span class="pkg-tag">most loved</span>
+          <div class="pkg-script">The spread</div>
+          <h3 class="pkg-name">Party platter · 36</h3>
+          <div class="pkg-price">$148<span class="per">/ platter</span></div>
+          <ul>
+            <li>36 brownies, 4 flavours</li>
+            <li>Wooden serving board on loan</li>
+            <li>Tags & flavour cards included</li>
+            <li>Free delivery within 10km</li>
+            <li>Add coffee dispenser (+$60)</li>
+          </ul>
+          <a class="btn" href="contact.html" style="background: var(--pink-soft); color: var(--cocoa);">Order this</a>
+        </div>
+        <div class="pkg">
+          <span class="pkg-tag">big day</span>
+          <div class="pkg-script">The full bar</div>
+          <h3 class="pkg-name">Pop-up bar · 50+</h3>
+          <div class="pkg-price">From $480</div>
+          <ul>
+            <li>On-site brownie & coffee bar</li>
+            <li>Two baristas, full setup</li>
+            <li>Custom flavour by request</li>
+            <li>2-hour service window</li>
+            <li>5-day minimum notice</li>
+          </ul>
+          <a class="btn btn-ghost" href="contact.html">Enquire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="container">
+      <div class="sec-head" style="text-align: center; max-width: 720px; margin: 0 auto 0;">
+        <span class="eyebrow">how it works</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 56px); color: var(--cocoa); line-height: 1.05; margin: 6px 0 0;"><span style="font-family: var(--font-script); color: var(--pink);">From hello</span> to brownies</h2>
+      </div>
+      <div class="process-grid">
+        <div class="step"><div class="step-num">one</div><h4>Send us the deets</h4><p>Date, headcount, vibe, vibes-adjacent details.</p></div>
+        <div class="step"><div class="step-num">two</div><h4>We quote within 24h</h4><p>A real human reply, with flavour suggestions.</p></div>
+        <div class="step"><div class="step-num">three</div><h4>50% to lock in</h4><p>Holds your slot. Balance day-before.</p></div>
+        <div class="step"><div class="step-num">four</div><h4>Brownies appear</h4><p>On time, ribbon-tied, ready to be devoured.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <blockquote>
+        "We hired Brownie & Brew for a 60-person team launch. Half the office is still texting me asking when we're doing it again."
+        <span class="qattr">— Mei, Aurora Studio</span>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <span class="eyebrow" style="color: var(--pink-soft);">ready when you are</span>
+      <h2><span class="scripty">Let's plan</span> something sweet.</h2>
+      <p style="max-width: 540px; margin: 0 auto 28px; color: color-mix(in oklab, var(--cream-soft) 85%, transparent);">Tell us the date and the rough number — we'll handle the rest from there.</p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="contact.html">Send a brief →</a>
+        <a class="btn" href="https://instagram.com/brownieandbrewco" target="_blank" rel="noopener" style="background: transparent; color: var(--cream-soft); border: 1.5px solid var(--cream-soft);">DM us @brownieandbrewco</a>
+      </div>
+    </div>
+  </section>
+
+
+  <div data-mount="footer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Press — Brownie & Brew Co.</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .page-hero { padding: 80px 0 56px; background: radial-gradient(700px 400px at 50% 10%, var(--pink-soft) 0%, transparent 60%), var(--cream-soft); text-align: center; }
+    .page-hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; margin: 12px 0 0; color: var(--cocoa); letter-spacing: -0.02em; }
+    .page-hero h1 .scripty { font-family: var(--font-script); color: var(--pink); display: block; font-size: 0.92em; }
+    .page-hero p { max-width: 580px; margin: 18px auto 0; font-size: 17px; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+    .press-section { padding: 80px 0; }
+    .feat-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    @media (max-width: 880px) { .feat-quotes { grid-template-columns: 1fr; } }
+    .quote-card { background: #fff; border-radius: var(--radius-lg); padding: 32px; border: 1px solid color-mix(in oklab, var(--pink) 22%, transparent); display: flex; flex-direction: column; }
+    .quote-card .pub { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.04em; color: var(--coral); text-transform: uppercase; font-size: 12px; margin-bottom: 14px; }
+    .quote-card blockquote { margin: 0 0 16px; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.35; color: var(--cocoa); flex: 1; }
+    .quote-card .by { font-size: 13px; color: color-mix(in oklab, var(--cocoa) 65%, var(--ink)); }
+    .quote-card a.read { color: var(--pink-deep); font-weight: 600; font-size: 13px; text-decoration: none; margin-top: 12px; align-self: flex-start; }
+    .quote-card a.read:hover { text-decoration: underline; }
+    .feature-list { background: var(--cream); padding: 80px 0; }
+    .feat-row { display: grid; grid-template-columns: 100px 1fr auto; gap: 28px; padding: 24px 0; border-bottom: 1px solid color-mix(in oklab, var(--cocoa) 12%, transparent); align-items: center; }
+    .feat-row:last-child { border-bottom: none; }
+    @media (max-width: 720px) { .feat-row { grid-template-columns: 1fr; gap: 8px; } }
+    .feat-date { font-family: var(--font-display); font-weight: 500; color: var(--coral); font-size: 14px; letter-spacing: 0.04em; }
+    .feat-row h4 { font-family: var(--font-display); font-weight: 500; margin: 0 0 4px; color: var(--cocoa); font-size: 19px; }
+    .feat-row .src { font-size: 13px; color: color-mix(in oklab, var(--cocoa) 70%, var(--ink)); }
+    .feat-row a.go { color: var(--pink-deep); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .feat-row a.go:hover { text-decoration: underline; }
+    .accolades { padding: 80px 0; text-align: center; }
+    .acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+    @media (max-width: 720px) { .acc-grid { grid-template-columns: 1fr; } }
+    .acc-card { background: #fff; border-radius: var(--radius); padding: 32px 24px; border: 1px solid color-mix(in oklab, var(--pink) 18%, transparent); }
+    .acc-script { font-family: var(--font-script); font-size: 64px; color: var(--pink); line-height: 0.8; margin-bottom: 10px; }
+    .acc-card h4 { font-family: var(--font-display); font-weight: 500; margin: 0 0 6px; color: var(--cocoa); font-size: 18px; }
+    .acc-card p { font-size: 13px; color: color-mix(in oklab, var(--cocoa) 70%, var(--ink)); margin: 0; }
+    .kit-band { background: var(--cocoa); color: var(--cream-soft); padding: 96px 0; }
+    .kit-band .container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 880px) { .kit-band .container { grid-template-columns: 1fr; } }
+    .kit-band h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 52px); margin: 8px 0 16px; line-height: 1.05; }
+    .kit-band h2 .scripty { font-family: var(--font-script); color: var(--pink-soft); display: block; }
+    .kit-band p { color: color-mix(in oklab, var(--cream-soft) 85%, transparent); margin-bottom: 12px; }
+    .kit-list { background: rgba(255,255,255,0.06); padding: 24px; border-radius: var(--radius); }
+    .kit-list h5 { font-family: var(--font-display); font-weight: 500; color: var(--pink-soft); margin: 0 0 12px; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .kit-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .kit-list li { font-size: 14px; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px dashed color-mix(in oklab, var(--cream-soft) 25%, transparent); }
+    .kit-list li:last-child { border-bottom: none; }
+    .kit-list li a { color: var(--pink-soft); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+    .kit-list li a:hover { color: #fff; }
+  
+    .contact-hero {
+      padding: 80px 0 56px;
+      background:
+        radial-gradient(700px 400px at 80% 10%, var(--pink-soft) 0%, transparent 60%),
+        var(--cream-soft);
+      text-align: center;
+    }
+    .contact-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.95;
+      margin: 12px 0 0;
+      color: var(--cocoa);
+      letter-spacing: -0.02em;
+    }
+    .contact-hero h1 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      display: block;
+      font-size: 0.92em;
+    }
+    .contact-hero p {
+      max-width: 540px;
+      margin: 18px auto 0;
+      font-size: 17px;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+    }
+
+    .contact-section { padding: 80px 0; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .channel-card {
+      display: flex;
+      gap: 18px;
+      align-items: start;
+      padding: 24px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--pink-soft);
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .channel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -20px color-mix(in oklab, var(--cocoa) 40%, transparent);
+    }
+    .channel-card.primary {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+    .channel-card .ic {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--pink-whisper);
+      color: var(--cocoa);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .channel-card.primary .ic { background: rgba(255,255,255,0.25); color: #fff; }
+    .channel-card h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .channel-card .handle {
+      font-family: var(--font-hand);
+      font-size: 22px;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .channel-card.primary .handle { color: var(--pink-whisper); }
+    .channel-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      opacity: 0.9;
+    }
+
+    /* DM-style form */
+    .form-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 8px 8px 28px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 30px 50px -25px color-mix(in oklab, var(--cocoa) 30%, transparent);
+      overflow: hidden;
+    }
+    .form-card .form-head {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .form-card .form-head .avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+    }
+    .form-card .form-head .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .form-card .form-head .who { font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+    .form-card .form-head .status { font-size: 11px; opacity: 0.85; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .form-card .form-head .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #B6E0A7; }
+
+    .form-card .form-body { padding: 0 24px; }
+    .form-row { margin-bottom: 16px; }
+    .form-row label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      background: var(--cream-soft);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--cocoa);
+      outline: none;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: var(--pink);
+      background: #fff;
+    }
+    .form-row textarea { min-height: 110px; resize: vertical; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 480px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .form-submit {
+      width: 100%;
+      background: var(--cocoa);
+      color: var(--cream-soft);
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .form-submit:hover { background: var(--coral); transform: translateY(-1px); }
+
+    .form-success {
+      display: none;
+      padding: 28px;
+      text-align: center;
+    }
+    .form-success.shown { display: block; }
+    .form-success .big {
+      font-family: var(--font-script);
+      color: var(--pink);
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .form-success p { margin: 8px 0 0; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+
+    .faq-section {
+      background: var(--cream);
+      padding: 96px 0;
+    }
+    body[data-stripes="on"] .faq-section {
+      background-image: repeating-linear-gradient(
+        180deg, var(--cream) 0 80px,
+        color-mix(in oklab, var(--pink-whisper) 60%, var(--cream)) 80px 120px
+      );
+    }
+    .faq {
+      max-width: 720px;
+      margin: 40px auto 0;
+    }
+    .faq-item {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--pink-soft);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 18px;
+      color: var(--cocoa);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 24px;
+      color: var(--pink);
+      font-weight: 400;
+      transition: transform 200ms ease;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item .faq-body {
+      padding: 0 24px 22px;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+      font-size: 14px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body data-page="press" data-hero-layout="scallop" data-stripes="on">
+  <div data-mount="nav"></div>
+
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">in good company</span>
+      <h1><span class="scripty">As seen in,</span> talked about</h1>
+      <p>People keep writing nice things about us. Here's a little wall of them — plus everything you need if you'd like to write something too.</p>
+    </div>
+  </section>
+
+  <section class="press-section">
+    <div class="container">
+      <div class="sec-head" style="text-align: center; max-width: 720px; margin: 0 auto 0;">
+        <span class="eyebrow">selected coverage</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 56px); color: var(--cocoa); line-height: 1.05; margin: 6px 0 0;"><span style="font-family: var(--font-script); color: var(--pink);">Things people</span> have said</h2>
+      </div>
+      <div class="feat-quotes">
+        <div class="quote-card">
+          <div class="pub">Broadsheet</div>
+          <blockquote>"The brownie of the year — possibly of the decade. Worth chasing across the city for."</blockquote>
+          <div class="by">— Sienna Park, Food Editor</div>
+          <a class="read" href="#">Read feature →</a>
+        </div>
+        <div class="quote-card">
+          <div class="pub">Time Out</div>
+          <blockquote>"A perfect square of fudgy, flaky, slightly underbaked joy. Show up early."</blockquote>
+          <div class="by">— Jamal Reid, Critic at Large</div>
+          <a class="read" href="#">Read review →</a>
+        </div>
+        <div class="quote-card">
+          <div class="pub">Concrete Playground</div>
+          <blockquote>"They turn whatever venue they touch into a queue around the block. We're not mad about it."</blockquote>
+          <div class="by">— Lila Tomori, Senior Writer</div>
+          <a class="read" href="#">Read piece →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-list">
+    <div class="container">
+      <div class="sec-head" style="text-align: center; max-width: 720px; margin: 0 auto 0;">
+        <span class="eyebrow">also in</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 48px); color: var(--cocoa); line-height: 1.05; margin: 6px 0 0;"><span style="font-family: var(--font-script); color: var(--pink);">Press &</span> features</h2>
+      </div>
+      <div style="margin-top: 40px;">
+        <div class="feat-row"><div class="feat-date">Mar 2026</div><div><h4>The Top 12 Brownies in the City, Ranked</h4><div class="src">Eater · feature</div></div><a class="go" href="#">Read →</a></div>
+        <div class="feat-row"><div class="feat-date">Feb 2026</div><div><h4>Pop-up cafés worth chasing this autumn</h4><div class="src">Sunday Magazine · cover story</div></div><a class="go" href="#">Read →</a></div>
+        <div class="feat-row"><div class="feat-date">Jan 2026</div><div><h4>"Why we keep coming back" — A reader letter</h4><div class="src">Frankie Magazine · column</div></div><a class="go" href="#">Read →</a></div>
+        <div class="feat-row"><div class="feat-date">Dec 2025</div><div><h4>The Best Things We Ate This Year</h4><div class="src">Good Food · year-end list</div></div><a class="go" href="#">Read →</a></div>
+        <div class="feat-row"><div class="feat-date">Nov 2025</div><div><h4>Small batch, big love: an interview</h4><div class="src">Cool Hunting · interview</div></div><a class="go" href="#">Read →</a></div>
+        <div class="feat-row"><div class="feat-date">Oct 2025</div><div><h4>10 indie food makers to follow</h4><div class="src">Vogue Living · listicle</div></div><a class="go" href="#">Read →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="accolades">
+    <div class="container">
+      <div class="sec-head" style="text-align: center; max-width: 720px; margin: 0 auto 0;">
+        <span class="eyebrow">a few wins</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5vw, 48px); color: var(--cocoa); line-height: 1.05; margin: 6px 0 0;"><span style="font-family: var(--font-script); color: var(--pink);">Lovely</span> accolades</h2>
+      </div>
+      <div class="acc-grid">
+        <div class="acc-card"><div class="acc-script">2026</div><h4>Indie Food Awards</h4><p>Best New Pop-up · finalist</p></div>
+        <div class="acc-card"><div class="acc-script">2025</div><h4>Local Hero Awards</h4><p>Small business of the year (winner)</p></div>
+        <div class="acc-card"><div class="acc-script">2025</div><h4>Best Of City</h4><p>Reader's pick — best dessert</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-band">
+    <div class="container">
+      <div>
+        <span class="eyebrow" style="color: var(--pink-soft);">for press</span>
+        <h2><span class="scripty">Writing about</span> us?</h2>
+        <p>We love when people do. Below is everything you need — high-res shots, our logo lockup, brand colours, and a one-pager about how we got here. For interviews, slide into our DMs or email <a href="mailto:hello@brownieandbrewco.com" style="color: var(--pink-soft);">hello@brownieandbrewco.com</a>.</p>
+        <p style="margin-top: 18px; font-size: 13px; color: color-mix(in oklab, var(--cream-soft) 70%, transparent);">Press contact: Riya, founder · usually replies within a day.</p>
+      </div>
+      <div class="kit-list">
+        <h5>Press kit</h5>
+        <ul>
+          <li><span>Logo pack (svg + png)</span><a href="#">Download</a></li>
+          <li><span>Hero photography</span><a href="#">Download</a></li>
+          <li><span>Founder portraits</span><a href="#">Download</a></li>
+          <li><span>Brand guidelines</span><a href="#">Download</a></li>
+          <li><span>One-page bio</span><a href="#">Download</a></li>
+          <li><span>Fact sheet (PDF)</span><a href="#">Download</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <div data-mount="footer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

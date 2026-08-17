@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Story — Brownie & Brew Co.</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .about-hero {
+      padding: 80px 0 64px;
+      background:
+        radial-gradient(900px 500px at 80% 10%, var(--pink-soft) 0%, transparent 60%),
+        var(--cream-soft);
+    }
+    .about-hero .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    @media (max-width: 880px) { .about-hero .grid { grid-template-columns: 1fr; } }
+
+    .about-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(48px, 6.5vw, 92px);
+      line-height: 0.98;
+      margin: 12px 0 0;
+      color: var(--cocoa);
+      letter-spacing: -0.02em;
+    }
+    .about-hero h1 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      display: block;
+      font-size: 0.9em;
+      line-height: 0.85;
+    }
+    .about-hero p.lead {
+      font-size: 18px;
+      line-height: 1.65;
+      color: color-mix(in oklab, var(--cocoa) 80%, var(--ink));
+      margin: 24px 0 0;
+      max-width: 480px;
+    }
+    .about-portrait {
+      aspect-ratio: 4/5;
+      border-radius: 200px 16px 200px 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -25px color-mix(in oklab, var(--cocoa) 50%, transparent);
+    }
+    .about-portrait .ph { position: absolute; inset: 0; border-radius: 0; }
+    .about-portrait { position: relative; }
+
+    .story-section {
+      padding: 96px 0;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .story-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    .story-grid h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1;
+      margin: 12px 0 0;
+      color: var(--cocoa);
+    }
+    .story-grid h2 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      display: block;
+      font-size: 1.1em;
+    }
+    .story-grid p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: color-mix(in oklab, var(--cocoa) 85%, var(--ink));
+      margin: 0 0 16px;
+    }
+    .pull {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--cocoa);
+      border-left: 3px solid var(--pink);
+      padding-left: 20px;
+      margin: 28px 0;
+    }
+
+    .values {
+      background: var(--cream);
+      padding: 96px 0;
+    }
+    body[data-stripes="on"] .values {
+      background-image: repeating-linear-gradient(
+        90deg, var(--cream) 0 56px,
+        color-mix(in oklab, var(--pink-whisper) 70%, var(--cream)) 56px 112px
+      );
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 720px) { .values-grid { grid-template-columns: 1fr; } }
+    .value-card {
+      background: #fff;
+      padding: 32px 28px;
+      border-radius: 20px;
+      border: 1px solid var(--pink-soft);
+    }
+    .value-card .num {
+      font-family: var(--font-script);
+      font-size: 56px;
+      color: var(--pink);
+      line-height: 0.8;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .value-card h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: var(--cocoa);
+    }
+    .value-card p { margin: 0; font-size: 14px; line-height: 1.6; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+
+    .timeline {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 96px 28px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px dashed color-mix(in oklab, var(--cocoa) 24%, transparent);
+    }
+    .timeline-item:first-child { border-top: none; padding-top: 0; }
+    .timeline-when {
+      font-family: var(--font-script);
+      font-size: 32px;
+      color: var(--pink);
+      line-height: 1;
+    }
+    .timeline-what h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      margin: 0 0 6px;
+      color: var(--cocoa);
+    }
+    .timeline-what p { margin: 0; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); font-size: 14px; line-height: 1.6; }
+  </style>
+</head>
+<body data-page="about" data-hero-layout="scallop" data-stripes="on">
+  <div data-mount="nav"></div>
+
+  <section class="about-hero">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <span class="eyebrow">our story</span>
+          <h1>
+            <span class="scripty">two friends,</span>
+            one oven, lots of love.
+          </h1>
+          <p class="lead">Brownie&nbsp;&amp;&nbsp;Brew started the way most good things do — at a kitchen table, late at night, with a tray of brownies that came out a little too good to keep to ourselves.</p>
+        </div>
+        <div class="about-portrait">
+          <div class="ph cocoa"><span class="ph-inner">FOUNDER PORTRAIT<br/>or kitchen scene<br/>800 × 1000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-mount="marquee"></div>
+
+  <section class="story-section">
+    <div class="container">
+      <div class="story-grid">
+        <div>
+          <span class="eyebrow">how it began</span>
+          <h2><span class="scripty">a little</span> kitchen project.</h2>
+        </div>
+        <div>
+          <p>We're not a chain. We're not a franchise. We're a teeny pop-up cafe that turns up where the fun is — markets, fairs, weekend events — with a tray of small-batch brownies and a properly-pulled espresso.</p>
+          <div class="pull">"If we sell out, that's our compliment to take home."</div>
+          <p>Every flavour is hand-mixed the night before. Every coffee is dialled in fresh on site. We bring our own kit, our own beans, our own apron-strings — and a lot of love for the people who show up.</p>
+          <p>Want to know where we'll be next? Our pop-up alerts go out on Instagram first. Follow along, slide into the DMs, send us your flavour ideas. We read everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto 48px;">
+        <span class="eyebrow">what we stand for</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 4.5vw, 56px); margin: 12px 0 0; color: var(--cocoa);">
+          <span class="scripty" style="font-family: var(--font-script); color: var(--pink); display: block; font-size: 1.1em;">three little</span>
+          rules we live by.
+        </h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <span class="num">01</span>
+          <h3>Small batches, always.</h3>
+          <p>If we can't make it the night before, we don't sell it. Quality over quantity, every single time.</p>
+        </div>
+        <div class="value-card">
+          <span class="num">02</span>
+          <h3>Coffee with a backbone.</h3>
+          <p>Specialty beans, freshly ground, dialled in on the spot. We taste every shot before it goes out.</p>
+        </div>
+        <div class="value-card">
+          <span class="num">03</span>
+          <h3>Be kind, be sweet.</h3>
+          <p>We treat customers like friends and friends like family. Every cup is a little hello.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--cream-soft);">
+    <div class="timeline">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <span class="eyebrow">the timeline</span>
+        <h2 style="font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 4.5vw, 48px); margin: 12px 0 0; color: var(--cocoa);">
+          <span style="font-family: var(--font-script); color: var(--pink); display: block; font-size: 1.1em;">a tiny</span>
+          history.
+        </h2>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-when">night one</div>
+        <div class="timeline-what">
+          <h4>The first batch.</h4>
+          <p>A late-night brownie experiment that came out so fudgy we phoned a friend. Then another. Then another.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-when">spring '26</div>
+        <div class="timeline-what">
+          <h4>Pop-up #1.</h4>
+          <p>One folding table, one moka pot, and a whole lot of nerves. We sold out in two hours.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-when">today</div>
+        <div class="timeline-what">
+          <h4>You found us! </h4>
+          <p>We're cooking up the next pop-up right now. Follow along on Insta — that's where the news drops first.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-when">soon</div>
+        <div class="timeline-what">
+          <h4>A tiny brick-and-mortar?</h4>
+          <p>Maybe. We're dreaming. Tell us where you'd like us to land.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-mount="footer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

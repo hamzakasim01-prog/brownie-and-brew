@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brownie & Brew Co. — Sweet Treats & Coffee</title>
+  <meta name="description" content="A pop-up cafe serving small-batch brownies and cosy coffee. Follow @brownieandbrewco for our next location." />
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    /* Home page specific */
+    .hero {
+      position: relative;
+      padding: 80px 0 110px;
+      overflow: hidden;
+    }
+    [data-hero-layout="scallop"] .hero {
+      background:
+        radial-gradient(1100px 600px at 80% -10%, var(--pink-soft) 0%, transparent 60%),
+        radial-gradient(900px 500px at -10% 100%, var(--pink-whisper) 0%, transparent 55%),
+        var(--cream-soft);
+    }
+    [data-hero-layout="editorial"] .hero {
+      background: var(--cream-soft);
+    }
+    [data-hero-layout="stripes"] .hero {
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--pink-whisper) 0 40px,
+        var(--cream-soft) 40px 80px
+      );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid var(--pink-soft);
+      border-radius: 999px;
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow .heart { color: var(--pink); width: 12px; height: 12px; }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--cocoa);
+    }
+    .hero h1 .scripty {
+      font-family: var(--font-script);
+      font-weight: 400;
+      color: var(--pink);
+      display: block;
+      font-size: 1.25em;
+      line-height: 0.85;
+      margin-bottom: -0.05em;
+      transform: translateX(-3px);
+    }
+    .hero p.lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--cocoa-warm);
+      max-width: 480px;
+      margin: 28px 0 36px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-img-frame {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: 240px 240px 24px 24px;
+      overflow: hidden;
+      background: var(--pink-soft);
+      box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--cocoa) 40%, transparent);
+    }
+    [data-hero-layout="editorial"] .hero-img-frame {
+      border-radius: 16px;
+      aspect-ratio: 3/4;
+    }
+    [data-hero-layout="stripes"] .hero-img-frame {
+      border-radius: 50%;
+      aspect-ratio: 1/1;
+      max-width: 480px;
+      margin-left: auto;
+    }
+
+    .hero-img-frame .ph {
+      position: absolute; inset: 0;
+      border-radius: inherit;
+    }
+    .hero-img-frame .badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--cocoa);
+      color: var(--cream-soft);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      transform: rotate(-4deg);
+      box-shadow: 0 10px 24px -10px rgba(0,0,0,0.4);
+    }
+    .hero-img-frame .badge .small {
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .hero-img-frame .sticker {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--cream-soft);
+      color: var(--cocoa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 22px;
+      line-height: 1;
+      transform: rotate(8deg);
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,0.3);
+      border: 2px dashed var(--pink);
+    }
+    .hero-img-frame .sticker .tiny {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      color: var(--coral);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat .num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--cocoa);
+      line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-top: 4px;
+    }
+
+    /* FEATURED SECTION */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 880px) { .featured-grid { grid-template-columns: 1fr; } }
+
+    .feat-card {
+      position: relative;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklab, var(--pink) 24%, transparent);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -25px color-mix(in oklab, var(--cocoa) 50%, transparent); }
+    .feat-card .ph {
+      aspect-ratio: 1/1;
+      border-radius: 0;
+    }
+    .feat-card.tall .ph { aspect-ratio: 4/5; }
+    .feat-card .body { padding: 22px 22px 26px; }
+    .feat-card .tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .feat-card h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 26px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+      color: var(--cocoa);
+    }
+    .feat-card p { margin: 0; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); font-size: 14px; line-height: 1.55; }
+
+    /* INSTAGRAM */
+    .ig-section { background: var(--pink-whisper); padding: 96px 0; }
+    body[data-stripes="on"] .ig-section {
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--pink-whisper) 0 56px,
+        color-mix(in oklab, var(--pink-soft) 40%, var(--pink-whisper)) 56px 112px
+      );
+    }
+    .ig-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .ig-head h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(36px, 4.5vw, 56px);
+      margin: 8px 0 0;
+      color: var(--cocoa);
+      line-height: 1;
+    }
+    .ig-head h2 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      font-size: 1.1em;
+    }
+    .ig-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--cocoa);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--pink-soft);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .ig-handle:hover { background: var(--pink); color: #fff; transform: translateY(-2px); }
+    .ig-handle svg { width: 16px; height: 16px; }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 880px) { .ig-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px) { .ig-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .ig-tile {
+      position: relative;
+      aspect-ratio: 1/1;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 200ms ease;
+    }
+    .ig-tile:hover { transform: scale(1.03); }
+    .ig-tile .ph { position: absolute; inset: 0; border-radius: 0; }
+    .ig-tile .ig-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(112, 32, 32, 0.6));
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+    .ig-tile:hover .ig-overlay { opacity: 1; }
+    .ig-tile .heart-row { display: inline-flex; align-items: center; gap: 4px; }
+    .ig-tile .heart-row .heart { color: var(--pink); width: 12px; height: 12px; }
+
+    /* WHY SECTION */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 880px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .why-grid { grid-template-columns: 1fr; } }
+
+    .why-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid color-mix(in oklab, var(--pink) 14%, transparent);
+    }
+    .why-card .why-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 16px;
+      background: var(--pink-blush);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cocoa);
+    }
+    .why-card h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: var(--cocoa);
+    }
+    .why-card p { margin: 0; font-size: 13px; line-height: 1.6; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+
+    /* CTA */
+    .cta-section {
+      padding: 120px 0;
+      background: var(--cocoa);
+      color: var(--cream-soft);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--pink) 30%, transparent) 0, transparent 35%),
+                         radial-gradient(circle at 80% 70%, color-mix(in oklab, var(--pink) 25%, transparent) 0, transparent 40%);
+      opacity: 0.7;
+    }
+    .cta-section > * { position: relative; }
+    .cta-section .eyebrow { color: var(--pink-soft); }
+    .cta-section h2 {
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(56px, 9vw, 120px);
+      line-height: 0.95;
+      color: var(--pink-soft);
+      margin: 16px 0 8px;
+    }
+    .cta-section .sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 22px;
+      max-width: 560px;
+      margin: 8px auto 36px;
+      color: color-mix(in oklab, var(--cream-soft) 85%, transparent);
+    }
+    .cta-section .btn-primary {
+      background: var(--pink);
+      color: var(--cocoa);
+    }
+    .cta-section .btn-primary:hover { background: var(--pink-soft); }
+
+    /* SECTION HEAD shared */
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(36px, 4.5vw, 56px);
+      margin: 12px 0 12px;
+      color: var(--cocoa);
+      line-height: 1;
+    }
+    .sec-head h2 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      font-size: 1.15em;
+    }
+    .sec-head p { color: color-mix(in oklab, var(--cocoa) 75%, var(--ink)); font-size: 16px; }
+  </style>
+</head>
+<body data-page="home" data-hero-layout="scallop" data-stripes="on">
+  <div data-mount="nav"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-eyebrow"><span class="heart"></span> pop-up cafe · est. 2026</span>
+          <h1>
+            <span class="scripty">Treat&nbsp;Yo'</span>
+            Self.
+          </h1>
+          <p class="lead">
+            Hi! We're Brownie&nbsp;&amp;&nbsp;Brew — a teeny pop-up serving fudgy, gooey, ridiculously-good brownies and the cosiest coffee in town. We show up where the fun is. ✿
+          </p>
+          <div class="hero-ctas">
+            <a href="menu.html" class="btn btn-primary">Peek the menu <span aria-hidden="true">→</span></a>
+            <a href="locations.html" class="btn btn-ghost">Where are we?</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="num">5</div><div class="lbl">Brownie flavours</div></div>
+            <div class="hero-stat"><div class="num">8</div><div class="lbl">Drinks on rotation</div></div>
+            <div class="hero-stat"><div class="num">∞</div><div class="lbl">Sweet moments</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-img-frame">
+            <div class="ph cocoa"><span class="ph-inner">HERO IMAGE<br/>fudgy brownie stack<br/>800 × 1000</span></div>
+            <div class="sticker">
+              fresh!
+              <span class="tiny">small batch</span>
+            </div>
+            <div class="badge">LATEST DROP  
+double choc · spanish latte
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div data-mount="marquee"></div>
+
+  <!-- FEATURED -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="heart" style="color: var(--pink); width: 11px; height: 11px; font-family: Inter; opacity: 1;"></span></span>
+        <h2><span class="scripty">A few of our</span> favourite things</h2>
+        <p>The lineup we keep getting asked about. New flavours drop weekly — keep an eye on our Instagram.</p>
+      </div>
+
+      <div class="featured-grid">
+        <article class="feat-card tall">
+          <div class="ph cocoa"><span class="ph-inner">PRODUCT SHOT<br/>Double Chocolate Brownie<br/>square crop</span></div>
+          <div class="body">
+            <span class="tag">★ bestseller</span>
+            <h3>Double Chocolate</h3>
+            <p>The classic. Dense, fudgy, and packed with two kinds of chocolate. The brownie that started it all.</p>
+          </div>
+        </article>
+
+        <article class="feat-card">
+          <div class="ph"><span class="ph-inner">PRODUCT SHOT<br/>Spanish Latte in glass<br/>square crop</span></div>
+          <div class="body">
+            <span class="tag">↑ trending</span>
+            <h3>Spanish Latte</h3>
+            <p>Espresso with sweetened condensed milk. Smooth, creamy, slightly indulgent. Pairs with… everything.</p>
+          </div>
+        </article>
+
+        <article class="feat-card">
+          <div class="ph cream"><span class="ph-inner">PRODUCT SHOT<br/>Mocha with cocoa dust<br/>square crop</span></div>
+          <div class="body">
+            <span class="tag">♡ staff pick</span>
+            <h3>Mocha</h3>
+            <p>Espresso meets velvety chocolate. Basically a hug in a cup. We won't judge if you order two.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow"></span>
+        <h2><span class="scripty">Made with</span> a lot of love.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.5-9.5-9C1 9 2.5 5 6.5 5c2 0 3.5 1.2 4 2.5h1c.5-1.3 2-2.5 4-2.5 4 0 5.5 4 4 7-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          </div>
+          <h4>Tiny batches</h4>
+          <p>Everything is hand-made the night before. If we sell out, that's our compliment.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 010 8h-1"/><path d="M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          </div>
+          <h4>Proper coffee</h4>
+          <p>Specialty beans, dialed in fresh at every pop-up. No sad espresso here.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h4>Pop-up only</h4>
+          <p>We chase events, markets, and pretty days. Catch us when we surface.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <h4>DM the homies</h4>
+          <p>All our drops, dates, and dramas live on Instagram. Slide in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="ig-section" id="ig">
+    <div class="container">
+      <div class="ig-head">
+        <div>
+          <span class="eyebrow">
+</span>
+          <h2><span class="scripty">Catch us</span> on Instagram</h2>
+        </div>
+        <a class="ig-handle" href="https://instagram.com/brownieandbrewco" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @brownieandbrewco
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="ig-grid" id="igGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <span class="eyebrow">next pop-up?</span>
+      <h2>see you soon.</h2>
+      <p class="sub">Follow along for our next location drop. We never stay in one place for too long — that's part of the fun.</p>
+      <a href="https://instagram.com/brownieandbrewco" target="_blank" rel="noopener" class="btn btn-primary">
+        Follow @brownieandbrewco
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <div data-mount="footer"></div>
+
+  <script src="app.js"></script>
+
+  <!-- IG grid mock -->
+  <script>
+    (function () {
+      const POSTS = [
+        { tone: 'cocoa', label: 'gooey double choc', likes: 248 },
+        { tone: 'pink',  label: 'spanish latte ☕', likes: 312 },
+        { tone: 'cream', label: 'pistachio dream', likes: 189 },
+        { tone: 'cocoa', label: 'next pop-up alert', likes: 421 },
+        { tone: 'pink',  label: 'bestie & brownie', likes: 156 },
+        { tone: 'cocoa', label: 'biscoff drizzle', likes: 287 },
+        { tone: 'cream', label: 'matcha white choc', likes: 203 },
+        { tone: 'pink',  label: 'iced latte weather', likes: 174 },
+        { tone: 'cocoa', label: 'bueno crumb close-up', likes: 366 },
+        { tone: 'cream', label: 'chai season', likes: 142 },
+        { tone: 'pink',  label: 'pop-up sunday', likes: 298 },
+        { tone: 'cocoa', label: 'fresh batch energy', likes: 224 },
+      ];
+      const grid = document.getElementById('igGrid');
+      grid.innerHTML = POSTS.map(p => `
+        <a class="ig-tile" href="https://instagram.com/brownieandbrewco" target="_blank" rel="noopener">
+          <div class="ph ${p.tone === 'cocoa' ? 'cocoa' : p.tone === 'cream' ? 'cream' : ''}">
+            <span class="ph-inner">${p.label}</span>
+          </div>
+          <div class="ig-overlay">
+            <span class="heart-row"><span class="heart"></span> ${p.likes}</span>
+            <span>↗</span>
+          </div>
+        </a>
+      `).join('');
+    })();
+  </script>
+
+  <!-- Tweaks -->
+</body>
+</html>

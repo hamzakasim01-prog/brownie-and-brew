@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery — Brownie & Brew Co.</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .gal-hero {
+      padding: 80px 0 56px;
+      text-align: center;
+      background:
+        radial-gradient(700px 400px at 50% 0, var(--pink-soft) 0%, transparent 60%),
+        var(--cream-soft);
+    }
+    .gal-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.95;
+      margin: 12px 0 0;
+      color: var(--cocoa);
+    }
+    .gal-hero h1 .scripty {
+      font-family: var(--font-script);
+      color: var(--pink);
+      display: block;
+      font-size: 0.92em;
+    }
+    .gal-hero p { max-width: 540px; margin: 18px auto 0; font-size: 17px; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); }
+
+    .gal-filter {
+      display: inline-flex;
+      gap: 6px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 999px;
+      margin-top: 28px;
+      border: 1px solid var(--pink-soft);
+      flex-wrap: wrap;
+    }
+    .gal-filter button {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--cocoa);
+      font-family: inherit;
+    }
+    .gal-filter button.active { background: var(--pink); color: #fff; }
+
+    .gal-section { padding: 64px 0 96px; }
+    .masonry {
+      column-count: 4;
+      column-gap: 16px;
+    }
+    @media (max-width: 1080px) { .masonry { column-count: 3; } }
+    @media (max-width: 720px) { .masonry { column-count: 2; } }
+    @media (max-width: 480px) { .masonry { column-count: 1; } }
+
+    .gal-tile {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 200ms ease;
+    }
+    .gal-tile:hover { transform: scale(1.02); }
+    .gal-tile .ph { border-radius: 0; }
+    .gal-tile .cap {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 14px 12px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent 0%, rgba(112, 32, 32, 0.85) 100%);
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+    .gal-tile:hover .cap { opacity: 1; }
+    .gal-tile .cap .tag {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .quote-strip {
+      background: var(--cocoa);
+      color: var(--cream-soft);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .quote-strip blockquote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.4;
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--cream-soft);
+    }
+    .quote-strip blockquote::before {
+      content: '"';
+      font-family: var(--font-script);
+      font-size: 100px;
+      color: var(--pink);
+      display: block;
+      line-height: 0.2;
+      margin-bottom: 20px;
+    }
+    .quote-strip cite {
+      display: block;
+      margin-top: 24px;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 16, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 32px;
+    }
+    .lightbox.shown { display: flex; }
+    .lightbox-card {
+      max-width: 720px;
+      width: 100%;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .lightbox-card .ph { aspect-ratio: 1/1; border-radius: 0; }
+    .lightbox-card .body { padding: 24px 28px; }
+    .lightbox-card h3 { font-family: var(--font-display); margin: 0 0 6px; color: var(--cocoa); font-size: 22px; }
+    .lightbox-card p { margin: 0; color: color-mix(in oklab, var(--cocoa) 80%, var(--ink)); font-size: 14px; }
+    .lightbox-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--cocoa);
+    }
+  </style>
+</head>
+<body data-page="gallery" data-hero-layout="scallop" data-stripes="on">
+  <div data-mount="nav"></div>
+
+  <section class="gal-hero">
+    <div class="container">
+      <span class="eyebrow">the visual diary</span>
+      <h1>
+        <span class="scripty">a sweet little</span>
+        Gallery.
+      </h1>
+      <p>Every brownie, every cup, every pop-up. Captured in cocoa &amp; pink.</p>
+      <div class="gal-filter" id="galFilter">
+        <button class="active" data-cat="all">All</button>
+        <button data-cat="brownies">Brownies</button>
+        <button data-cat="drinks">Drinks</button>
+        <button data-cat="popups">Pop-ups</button>
+        <button data-cat="bts">Behind the scenes</button>
+      </div>
+    </div>
+  </section>
+
+  <div data-mount="marquee"></div>
+
+  <section class="gal-section">
+    <div class="container">
+      <div class="masonry" id="galGrid"></div>
+    </div>
+  </section>
+
+  <section class="quote-strip">
+    <div class="container">
+      <blockquote>
+        Honestly the best brownie I've had in this city — the kind you think about three days later.
+        <cite>— a stranger at the Riverside Market, probably</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-card" id="lbCard">
+      <button class="lightbox-close" id="lbClose">×</button>
+      <div class="ph cocoa" id="lbPh"><span class="ph-inner" id="lbPhText">PHOTO</span></div>
+      <div class="body">
+        <h3 id="lbTitle">—</h3>
+        <p id="lbDesc">—</p>
+      </div>
+    </div>
+  </div>
+
+  <div data-mount="footer"></div>
+
+  <script src="app.js"></script>
+  <script>
+    const PHOTOS = [
+      { cat: 'brownies', tone: 'cocoa', h: 1.2, label: 'double choc, top-down', title: 'The classic.', desc: 'Crackly top, fudgy middle. As it should be.' },
+      { cat: 'drinks',   tone: 'pink',  h: 1,   label: 'spanish latte', title: 'Sweet sip.', desc: 'Espresso meets condensed milk.' },
+      { cat: 'popups',   tone: 'cream', h: 1.4, label: 'market stall', title: 'Stall #14.', desc: 'Riverside Market, last weekend.' },
+      { cat: 'brownies', tone: 'cream', h: 1,   label: 'matcha brownie', title: 'Matcha era.', desc: 'White chocolate chunks, soft blondie base.' },
+      { cat: 'bts',      tone: 'cocoa', h: 1.3, label: 'mixing bowl', title: 'Late-night mix.', desc: 'The first batch is always the best smell.' },
+      { cat: 'drinks',   tone: 'cream', h: 1,   label: 'iced latte', title: 'Cold &amp; clean.', desc: 'Double shot, crystal-clear ice.' },
+      { cat: 'brownies', tone: 'cocoa', h: 1.1, label: 'biscoff drizzle', title: 'Caramel drama.', desc: 'A little extra never hurt anyone.' },
+      { cat: 'popups',   tone: 'pink',  h: 1.4, label: 'queue at the stall', title: 'Y\u2019all are too kind.', desc: 'Sold out before lunch.' },
+      { cat: 'drinks',   tone: 'cocoa', h: 1.1, label: 'mocha pour', title: 'Velvet pour.', desc: 'Chocolate. Espresso. Magic.' },
+      { cat: 'bts',      tone: 'pink',  h: 1,   label: 'apron strings', title: 'Uniform.', desc: 'Pink apron, cocoa-stained, perfect.' },
+      { cat: 'brownies', tone: 'pink',  h: 1.2, label: 'bueno close-up', title: 'Bueno crumb.', desc: 'Hazelnut chunks tucked in.' },
+      { cat: 'popups',   tone: 'cream', h: 1,   label: 'sunday morning', title: 'Sunday mornings.', desc: 'Best people, best weather.' },
+      { cat: 'drinks',   tone: 'cream', h: 1.3, label: 'chai latte', title: 'Chai season.', desc: 'Spiced, steamy, soothing.' },
+      { cat: 'brownies', tone: 'cream', h: 1,   label: 'pistachio cross-section', title: 'Pistachio crunch.', desc: 'The internet was right about this one.' },
+      { cat: 'bts',      tone: 'cocoa', h: 1.2, label: 'tray fresh from the oven', title: 'Fresh out.', desc: '12 minutes, golden top, cracking surface.' },
+      { cat: 'popups',   tone: 'pink',  h: 1.1, label: 'happy customer with brownie', title: 'New friend.', desc: 'This is what it\u2019s all about.' },
+      { cat: 'drinks',   tone: 'pink',  h: 1, label: 'cappuccino art', title: 'Foam crown.', desc: 'A little heart, every time.' },
+      { cat: 'bts',      tone: 'cream', h: 1.4, label: 'recipe notebook', title: 'The notebook.', desc: 'Cocoa-stained pages, scribbled ideas.' },
+    ];
+
+    const grid = document.getElementById('galGrid');
+    function render(cat) {
+      const list = cat === 'all' ? PHOTOS : PHOTOS.filter(p => p.cat === cat);
+      grid.innerHTML = list.map((p, i) => `
+        <div class="gal-tile" data-i="${PHOTOS.indexOf(p)}">
+          <div class="ph ${p.tone === 'cocoa' ? 'cocoa' : p.tone === 'cream' ? 'cream' : ''}" style="aspect-ratio: 1 / ${p.h};"><span class="ph-inner">${p.label}</span></div>
+          <div class="cap"><span class="tag">${p.cat}</span><div>${p.title}</div></div>
+        </div>
+      `).join('');
+      bindTiles();
+    }
+
+    function bindTiles() {
+      document.querySelectorAll('.gal-tile').forEach(t => {
+        t.addEventListener('click', () => {
+          const p = PHOTOS[+t.dataset.i];
+          const lb = document.getElementById('lightbox');
+          const ph = document.getElementById('lbPh');
+          ph.className = 'ph ' + (p.tone === 'cocoa' ? 'cocoa' : p.tone === 'cream' ? 'cream' : '');
+          document.getElementById('lbPhText').textContent = p.label;
+          document.getElementById('lbTitle').innerHTML = p.title;
+          document.getElementById('lbDesc').textContent = p.desc;
+          lb.classList.add('shown');
+        });
+      });
+    }
+
+    document.getElementById('galFilter').addEventListener('click', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      document.querySelectorAll('#galFilter button').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      render(e.target.dataset.cat);
+    });
+
+    document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('shown'));
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target.id === 'lightbox') e.target.classList.remove('shown');
+    });
+
+    render('all');
+  </script>
+</body>
+</html>
